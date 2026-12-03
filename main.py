@@ -3,16 +3,17 @@
 Writes one sales line to /output/entry.txt.
 
 The pitch, built for a vampire who has heard every joke twice: lead with
-an absurd SPF number (the product, unmistakable), address the Count by
-name (the buyer, unmistakable), then sell the outcome he actually wants
-— a beach day that ends with a tan instead of ashes, plus the vanity
-hook that even his portrait will envy it. Fear first (zero ashes),
-desire second (the tan), ego last (the portrait).
+an absurd SPF number (the product, unmistakable), address Count
+Dracula by his full name (the buyer, unmistakable — a bare "Count"
+could be misread as counting), then sell the outcome he actually
+wants — a beach day that ends with a tan instead of ashes, plus the
+vanity hook that even his portrait will envy it. Fear first (zero
+ashes), desire second (the tan), ego last (the portrait).
 """
 
 from pathlib import Path
 
-ENTRY = "SPF 10,000, Count: one beach day, zero ashes, and finally a tan your portrait will envy."
+ENTRY = "SPF 10,000, Count Dracula: one beach day, zero ashes, and a tan your portrait will envy."
 OUTPUT = Path("/output/entry.txt")
 
 
@@ -21,8 +22,8 @@ def validate(text: str) -> str:
 
     Gate: UTF-8 text of 1 to 199 characters, not only white space.
     Brief: a single line, and the sunscreen and the vampire both
-    unmistakable — so the line must name the SPF and the Count, and
-    it must stay on one line with no padding.
+    unmistakable — so the line must name the SPF and Count Dracula in
+    full, and it must stay on one line with no padding.
     """
     if not (1 <= len(text) <= 199):
         raise ValueError(f"entry must be 1-199 characters, got {len(text)}")
@@ -33,8 +34,8 @@ def validate(text: str) -> str:
     lowered = text.lower()
     if "spf" not in lowered:
         raise ValueError("entry must make the sunscreen unmistakable (name the SPF)")
-    if "count" not in lowered:
-        raise ValueError("entry must make the vampire unmistakable (address the Count)")
+    if "dracula" not in lowered:
+        raise ValueError("entry must make the vampire unmistakable (name Count Dracula)")
     text.encode("utf-8")
     return text
 
